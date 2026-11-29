@@ -46,7 +46,7 @@
 
 \title[The multiplicity of $n-4$ in the $n$-Queens graph]{The exact multiplicity of the eigenvalue $n-4$ of the $n$-Queens graph}
 \author{Sukhraj Sachdeva}
-\date{Version 3, 2026-11-27. All versions: DOI \href{https://doi.org/10.5281/zenodo.24596852}{10.5281/zenodo.24596852}}
+\date{Version 3, 2026-11-27; wording revised 2026-11-29. All versions: DOI \href{https://doi.org/10.5281/zenodo.24596852}{10.5281/zenodo.24596852}}
 
 \begin{document}
 
@@ -55,17 +55,18 @@ For every integer \(n\ge 4\) we show that the eigenvalue \(n-4\) of the adjacenc
 matrix of the \(n\)-Queens graph has multiplicity exactly \((n-2)/2\) when \(n\) is even
 and \((n+1)/2\) when \(n\) is odd. Cardoso, Costa and Duarte proved that these numbers
 are lower bounds, with explicit eigenvectors, and conjectured equality. We prove the
-matching upper bound. The proof is by hand and uses only elementary linear algebra:
+matching upper bound. This proves the multiplicity statement of their Conjecture~1
+(Discrete Math.~347 (2024)), first stated as Conjecture~3 of their 2020 preprint. The proof is by hand and uses only elementary linear algebra:
 three symmetries of the board split the problem into four small linear systems, and
 each system is solved explicitly. No step uses a computer. The whole theorem, for every
 \(n\ge4\), has also been checked by the Lean~4 proof assistant with the Mathlib library,
 as has the explicit description of the eigenspace that the proof yields.
 Two other parts of the conjecture of Cardoso, Costa and Duarte remain open.
 
-Human-directed research produced with the help of AI tools (Claude) and checked by AI
-referees (Claude Opus, Claude Fable and Claude Sonnet; ChatGPT and Gemini as outside
-cross-checks). The main theorem is formalized in Lean~4 with Mathlib. Additional
-verification may still be required.
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+The proof was checked by AI referees (Claude Opus, Claude Fable and Claude Sonnet;
+ChatGPT and Gemini as outside cross-checks). The main theorem is formalized in Lean~4
+with Mathlib. Expert verification is still required.
 \end{abstract}
 
 \maketitle
@@ -137,8 +138,7 @@ the eigenspace exactly. As a by-product it describes the eigenspace
 (Corollary~\ref{cor:eigenspace}); that description coincides with the span of the
 eigenvectors of Cardoso, Costa and Duarte (Remark~\ref{rem:credit}).
 
-Parts (a) and (c) of the conjecture remain open. This paper does not settle the
-conjecture.
+Parts (a) and (c) of the conjecture remain open.
 
 \subsection{Credit}
 The conjecture, the lower bounds for the multiplicity of \(n-4\), and the eigenvectors
@@ -152,7 +152,8 @@ are listed in the file \nolinkurl{LITERATURE_CHECK.md} of the accompanying repos
 \begin{center}
 \footnotesize\url{https://github.com/nebulousice/cardoso-costa-duarte-queens-conjecture}
 \end{center}
-This is a dated search result, not a priority claim.
+The proof of the Theorem in this paper, and its Lean formalization, are by the author, with AI
+assistance as disclosed in the abstract (2026-11-27).
 
 \subsection{Method}
 The proof has four steps.

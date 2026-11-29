@@ -1,6 +1,6 @@
 # Queens spectrum: replay by independent kernels
 
-*2026-11-27, Checker (Lean statement review of QS-2 at commit 60cb49b). Nothing was downloaded: every tool below ships in the toolchain already installed (`~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin`). Local user paths are redacted as `<user>`, the hostname as `<host>`, the session scratchpad as `<scratchpad>`.*
+*2026-11-27, line-by-line AI referee (Lean statement review of Corollary 13 at commit 60cb49b). Nothing was downloaded: every tool below ships in the toolchain already installed (`~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin`). Local user paths are redacted as `<user>`, the hostname as `<host>`, a temporary folder as `<scratchpad>`.*
 
 ## Verdict
 
@@ -84,7 +84,7 @@ The export and the export-file checkers ran while one of the two `leanchecker-pa
 
 ## 5. Also archived here
 
-[`cor13_statement_check/`](cor13_statement_check/): the Checker's exact rational check that the Lean family of `queens_eigenspace` equals `ker(A − (n−4)I)` for 4 ≤ n ≤ 10, and that the source eigenvectors (Yⁿ, Zⁿ of arXiv:2012.01992; F_{n,ℓ}, E_{n,n−4} of arXiv:2301.08106, as transcribed in `PROOF.md` §8) span the same space. See `../../reviews/checker-lean-cor13-60cb49b.md`.
+[`cor13_statement_check/`](cor13_statement_check/): the line-by-line referee's exact rational check that the Lean family of `queens_eigenspace` equals `ker(A − (n−4)I)` for 4 ≤ n ≤ 10, and that the source eigenvectors (Yⁿ, Zⁿ of arXiv:2012.01992; F_{n,ℓ}, E_{n,n−4} of arXiv:2301.08106, as transcribed in `PROOF.md` §8) span the same space. See `../../reviews/checker-lean-cor13-60cb49b.md`.
 
 ## Reproduce
 
@@ -98,9 +98,9 @@ lean4lean --import queens.ndjson
 leanchecker-paranoid --from-export queens.ndjson
 con-ron --verified queens.ndjson
 con-leche --verified queens.ndjson
-python -I <repo>/targets/queens-spectrum/lean4checker/independent/scripts/tamper.py queens.ndjson tampered.ndjson QueensSpectrum.queens_eigenspace_real
-python -I <repo>/targets/queens-spectrum/lean4checker/independent/scripts/keys.py queens.ndjson QueensSpectrum.queens_eigenspace
-cd <repo>/targets/queens-spectrum/lean4checker/independent/cor13_statement_check
+python -I <repo>/lean/kernel-replays/independent/scripts/tamper.py queens.ndjson tampered.ndjson QueensSpectrum.queens_eigenspace_real
+python -I <repo>/lean/kernel-replays/independent/scripts/keys.py queens.ndjson QueensSpectrum.queens_eigenspace
+cd <repo>/lean/kernel-replays/independent/cor13_statement_check
 python -I cor13_check.py 4 10       # expected last line: COR13 CHECK: ALL PASS
 python -I src_vectors_check.py      # expected last line: SOURCE VECTORS CHECK: ALL PASS
 ```

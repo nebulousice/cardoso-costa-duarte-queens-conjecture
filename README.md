@@ -1,10 +1,12 @@
 # The exact multiplicity of the eigenvalue $n-4$ of the $n$-Queens graph
 
-> **In one line:** for every $`n\ge4`$, the eigenvalue $n-4$ of the $n$-Queens graph has multiplicity exactly $(n-2)/2$ when $n$ is even and $(n+1)/2$ when $n$ is odd. Cardoso, Costa and Duarte proved that these numbers are lower bounds and conjectured equality. This repository gives a short pen-and-paper proof of the matching upper bound, and a formal proof of the whole theorem in Lean 4 with Mathlib. Two other parts of their conjecture remain open.
+> **In one line:** for every $`n\ge4`$, the eigenvalue $n-4$ of the $n$-Queens graph has multiplicity exactly $(n-2)/2$ when $n$ is even and $(n+1)/2$ when $n$ is odd. Cardoso, Costa and Duarte proved that these numbers are lower bounds and conjectured equality. This repository gives a short pen-and-paper proof of the matching upper bound, and a formal proof of the whole theorem in Lean 4 with Mathlib. This proves the multiplicity statement (the second sentence) of their Conjecture 1. Two other parts of their conjecture remain open.
+
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
 
 **Formalized in Lean 4 + Mathlib** (full theorem and the explicit eigenspace, all n ≥ 4). **Expert verification required.** Verified so far with: Lean 4 + Mathlib (the whole Theorem, and Corollary 13, the explicit eigenspace); kernel replays of the compiled Lean proofs, by Lean's own checker (all 12 modules, also from an empty environment) and by independent kernels (nanoda, lean4lean, con-ron, con-leche) on an exported copy of the main theorems; three rounds of AI review of the written proof (Claude Opus, Claude Fable, Claude Sonnet; passed round 3); AI checks of both Lean statements against the source (Claude Opus; both confirmed); exact computation for 4 ≤ n ≤ 40; outside cross-checks by ChatGPT and Gemini (both passed).
 
-> **Paper version.** [`paper.pdf`](paper.pdf) is version 3 of the paper (2026-11-27). It includes the Lean formalization of Corollary 13 and the kernel replays, and corrects several citations and bibliographic details of version 2. The mathematical argument is unchanged. All versions: [doi:10.5281/zenodo.24596852](https://doi.org/10.5281/zenodo.24596852).
+> **Paper version.** [`paper.pdf`](paper.pdf) is version 3 of the paper (2026-11-27), with wording revisions of 2026-11-29 (no change to the mathematics). It includes the Lean formalization of Corollary 13 and the kernel replays, and corrects several citations and bibliographic details of version 2. The mathematical argument is unchanged. All versions: [doi:10.5281/zenodo.24596852](https://doi.org/10.5281/zenodo.24596852).
 
 ## Summary
 
@@ -16,15 +18,16 @@
 
 This is the second sentence of Conjecture 1 (part (b) in our labelling; the source does not number the parts) of D. M. Cardoso, I. S. Costa and R. Duarte, *Integer eigenvalues of the n-Queens graph*, Discrete Math. 347(9) (2024) 114065 ([arXiv:2301.08106](https://arxiv.org/abs/2301.08106), [doi:10.1016/j.disc.2024.114065](https://doi.org/10.1016/j.disc.2024.114065)).
 
-**Priority and credit.**
+**Credit.**
 
 - The conjecture is due to Cardoso, Costa and Duarte ([arXiv:2012.01992](https://arxiv.org/abs/2012.01992), Conjecture 3; [arXiv:2301.08106](https://arxiv.org/abs/2301.08106), Conjecture 1).
 - The lower bounds on the multiplicity, and explicit eigenvectors, are theirs. They first appeared in [arXiv:2012.01992](https://arxiv.org/abs/2012.01992) (2020-12-03; abstract and Theorem 3.10) and were restated in [arXiv:2301.08106](https://arxiv.org/abs/2301.08106) (Theorem 4.1 and Corollary 4.2).
 - The explicit description of the eigenspace that our proof also yields is theirs in full: their eigenvectors span it.
 - They report that their computations confirm the whole conjecture for $`n\le100`$.
 - **The exact value, equivalently the upper bound (the Theorem), is conjectured but not proved in their papers** ([arXiv:2012.01992](https://arxiv.org/abs/2012.01992) Conj. 3; [arXiv:2301.08106](https://arxiv.org/abs/2301.08106) Conj. 1; [arXiv:2508.01088](https://arxiv.org/abs/2508.01088) Conj. 4.1); whether a proof of it, or the method used here, appears elsewhere has not been checked beyond our literature search of 2026-11-27. **This repository proves it.**
-- A literature search on 2026-11-27 found no earlier proof or claim of this upper bound in the sources checked. Some sources could not be checked that day. This is a dated search result, not a priority claim. [`LITERATURE_CHECK.md`](LITERATURE_CHECK.md) has the details.
-- **Parts (a) and (c) of their Conjecture 1 (its first and third sentences) stay open:** that no other integer is an eigenvalue, and that the other listed integers are simple eigenvalues. This repository does not settle the conjecture.
+- A literature search on 2026-11-27 found no earlier proof or claim of this upper bound in the sources checked. Some sources could not be checked that day. [`LITERATURE_CHECK.md`](LITERATURE_CHECK.md) has the details.
+- The proof of the upper bound and the Lean formalization in this repository are by the author, with AI assistance as disclosed above (2026-11-27).
+- **Parts (a) and (c) of their Conjecture 1 (its first and third sentences) stay open:** that no other integer is an eigenvalue, and that the other listed integers are simple eigenvalues.
 
 **Method.**
 
@@ -187,5 +190,5 @@ Rows 1–7 are proof steps of row 8. The Lean proof of row 8 checks each of them
 
 ## Credits
 
-- Mathematics and code: Claude models (Anthropic), directed by the owner of this repository.
+- Mathematics and code: by the author, with AI assistance (Claude models, Anthropic) as disclosed above.
 - Thanks to Domingos M. Cardoso, Inês Serôdio Costa and Rui Duarte for the conjecture, the lower bounds and the eigenvectors.

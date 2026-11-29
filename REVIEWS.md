@@ -38,7 +38,7 @@ What was checked:
 
 | # | Issue (all minor) | Fix |
 | --- | --- | --- |
-| 1 | The finite-range check $4\le n\le40$ was labelled `certified`, but no certificate had been archived and the project ledger did not record it as certified | Relabelled `numerical (exact arithmetic, two implementations)`; `certified` is no longer used as a status anywhere in the proof file |
+| 1 | The finite-range check $4\le n\le40$ was labelled `certified`, but no certificate had been archived for it | Relabelled `numerical (exact arithmetic, two implementations)`; `certified` is no longer used as a status anywhere in the proof file |
 | 2 | Credit: the proof file said that the odd-$n$ eigenvector of arXiv:2301.08106 had not been compared with ours, which left room to read the explicit eigenspace as new. The referee showed that their $E_{n,n-4}$ is $\frac{n+1}{2}\bigl([i=j]-[i+j=n-1]\bigr)$ in our indexing, so their eigenvectors span the whole eigenspace | The eigenspace description is credited to Cardoso, Costa and Duarte in full |
 | 3 | A comment in the replay script named the wrong step (it said (A.5) where the code checks Lemma 8), and one sentence of the proof file was stale | Comment corrected (comment-only change; the short replay was rerun and is byte-identical); stale sentence updated |
 
@@ -116,7 +116,7 @@ Two of three referees accepted with zero issues, and no referee raised a major i
 
 After the review rule passed, the whole Theorem was formalized in Lean 4 (4.37.0-rc1) with Mathlib, by a Claude model. Details are in [`LEAN.md`](LEAN.md); the files are in [`lean/`](lean/).
 
-- **Lean check.** `bash scripts/lean_check.sh QueensSpectrum` passed: 0 build errors, no `sorry` or `admit` (and no `native_decide`), axioms `propext`, `Classical.choice` and `Quot.sound` only. It was run by the formalizing session and then rerun independently, both on 2026-11-27.
+- **Lean check.** `bash scripts/lean_check.sh QueensSpectrum` passed: 0 build errors, no `sorry` or `admit` (and no `native_decide`), axioms `propext`, `Classical.choice` and `Quot.sound` only. It was run when the formalization was written and then rerun independently, both on 2026-11-27.
 - **Statement check by an AI referee (Claude Opus). Verdict: statement confirmed, no mismatch.** The referee checked the Lean statement only; Lean's kernel checks the proof.
   - The graph definition matches the source (arXiv:2301.08106v2 §1 and arXiv:2012.01992v1 §2): distinct squares, same row, column, diagonal or antidiagonal, no wrap-around. The 0-based indexing is a graph isomorphism of the source's 1-based one.
   - The eigenvalue is the field element $n-4$; `queens_mult` is the dimension of $\ker(\mathbf A-(n-4)I)$ and `queens_alg_mult` the root multiplicity in the characteristic polynomial, so both readings of "multiplicity" are covered. The natural-number formula is exact for $n\ge4$. The only hypothesis is $n\ge4$. Over $\mathbb R$ the statement is the source's; other ordered fields only add strength.

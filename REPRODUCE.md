@@ -166,7 +166,7 @@ Expected: every checker rejects it. Archived: `nanoda_bin` exit 101 (assertion f
 
 **Limit.** These kernels check the exporter's rendering of the compiled files, not the `.olean` files themselves; only Lean's own kernel replays those. The `lean4lean` binary in the toolchain cannot read v4.37.0-rc1 `.olean` files (`incompatible header`, [`lean4lean_olean.log`](lean/kernel-replays/independent/logs/lean4lean_olean.log)), and `con-ron` and `con-leche` decline them (format version 4; they read version 2).
 
-**The standalone lean4checker.** The repository [leanprover/lean4checker](https://github.com/leanprover/lean4checker) is deprecated and does not build for v4.37.0-rc1 (its newest tag is `v4.29.0-rc8`; the build fails in `Lean4Checker/Replay.lean` on a changed signature of `addDeclCore`). The failed build is in [`standalone_build.log`](lean/kernel-replays/standalone_build.log). It is not needed: `leanchecker` above is its upstreamed successor.
+**The standalone lean4checker.** The repository [leanprover/lean4checker](https://github.com/leanprover/lean4checker) is deprecated and does not build for v4.37.0-rc1 (its newest tag is `v4.29.0-rc8`; the build fails in `Lean4Checker/Replay.lean` on a changed signature of `addDeclCore`). The log of the failed build is omitted from the public copy. It is not needed: `leanchecker` above is its upstreamed successor.
 
 ### Exact check of the Corollary 13 statement
 
@@ -288,15 +288,14 @@ fbf8a005932b2b4464910656ca7ae47b276a557c437ab40dec2efffaac6eff9d  scripts/lean_c
 
 The hashes of `Eigenspace.lean`, `Main.lean` and `axioms.log` were updated on 2026-11-27, after paper version 2, when Corollary 13 was formalized; the other lines are unchanged. Before normalization, `Eigenspace.lean` has CRLF line endings and sha256 `d00ed63a16ff3b3f53312d9ff6acbfedaeda3824785a8893d984d32be0d6e7c3`, the value recorded by the AI referee who checked its statement; `Main.lean` has LF line endings, so its two hashes agree.
 
-SHA-256 of the kernel-replay records in [`lean/kernel-replays/`](lean/kernel-replays/), computed on 2026-11-27 after normalizing line endings to LF (paths relative to that folder):
+SHA-256 of the kernel-replay records in [`lean/kernel-replays/`](lean/kernel-replays/), computed on 2026-11-27 after normalizing line endings to LF (paths relative to that folder). The two README files were reworded on 2026-11-29 (wording only), and their two lines were recomputed then; the build log `standalone_build.log` is omitted from the public copy, so its line is removed:
 
 ```
-93143d091ff133252a510753dd906252caeab34ba455e1a7594cd95b899fb990  README.md
+4e85c4372b85ca4a6ba31588a800609f1c0a42c12b10c662ed9e527fba294b04  README.md
 ae957b1ee755fa8c1ed9ac1c1341a65854152944adf4aa8d4a3adc4f803af8e6  replay_all.log
 a3529e0bb213b5cf8585d7d74ace12f0fcde0bf7686824e80995775a8720bcdf  replay_fresh_main.log
 bc47c40fb44366ac3d62a5aced196388f325bf24daed808e053ee45f59721aa0  replay_pre.log
-b22b24adabacf55b0e4f89cc208630815a8e7c6cefae1cf90df7ba97cac5a15c  standalone_build.log
-a9344bfb185fc82aae14443374e78f0f506c275d972eef1b8275cb98cfb92e8e  independent/README.md
+eb2803057f4139b45888f0a80ffc3cd8e97388d97a5f75188f34daa9b34e1f83  independent/README.md
 5d874031ffe558701d6f011f99c634ecaa294975e0356329bc9725265942903c  independent/cor13_statement_check/cor13_check.log
 56b8999996b387ea8b2df6b369696be227982f6103afae0f859f183812f6894e  independent/cor13_statement_check/cor13_check.py
 7039b54c83226e56f099c4586d032b490f4cece81f550fb23d74b73a500fd5c1  independent/cor13_statement_check/src_vectors_check.log
@@ -356,7 +355,7 @@ The script names (`p2_verify.py`, `p2_proofcheck.py`, `prover_check.py`) are kep
 
 ## Part 3. LaTeX
 
-[`paper.pdf`](paper.pdf) (version 3, 26 pages) was compiled from [`paper.tex`](paper.tex) on 2026-11-27 with Tectonic: no errors, no undefined references or citations, and no overfull boxes in the final pass (a few underfull boxes from page breaking remain). Command:
+[`paper.pdf`](paper.pdf) (version 3 with the wording revisions of 2026-11-29, 26 pages) was compiled from [`paper.tex`](paper.tex) on 2026-11-29 with Tectonic: no errors, no undefined references or citations, and no overfull boxes in the final pass (a few underfull boxes from page breaking remain). Command:
 
 ```
 tectonic -X compile paper.tex
